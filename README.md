@@ -1,6 +1,6 @@
 # Health Monitor Dashboard, 2025–2026 (Simulated Data)
 
-![Dashboard](health_dashboard.png)
+![Dashboard](Dashboard.jpg)
 
 I simulated 6,000 patient visits in Python, loaded them into MySQL, explored them with SQL and built a star-schema dashboard in Power BI.
 

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health Monitor Dashboard | Onowuzou James</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Health Monitor Dashboard</h1>
+    <p>Patient visits, illness patterns and waiting times, 2025–2026. Simulated data.</p>
+    <a href="index.html">Back to home</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Aim</h2>
+    <p>To turn patient visit records into clear insights on illness patterns and waiting times.</p>
+    <h2>Objectives</h2>
+    <ul>
+      <li>Identify the most common illnesses</li>
+      <li>Show how malaria changes across the months</li>
+      <li>Measure waiting times and compare facilities</li>
+      <li>Describe visits by age group</li>
+      <li>Present the results in a Power BI dashboard</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What I did</h2>
+    <p>I simulated 6,000 patient visits in Python, loaded them into MySQL, explored them with SQL and built a star-schema dashboard in Power BI. The seasonal patterns were built into the data.</p>
+    <img src="https://raw.githubusercontent.com/james20031954/health-monitor-dashboard/main/Dashboard.jpg" alt="Power BI dashboard showing patient visits, waiting times and illnesses" style="max-width:100%;height:auto">
+  </section>
+
+  <section>
+    <h2>The problem</h2>
+    <p>Health facilities need to know which illnesses to prepare for, when demand rises and whether patients wait too long, so they can plan staff and supplies.</p>
+  </section>
+
+  <section>
+    <h2>Method</h2>
+    <ol>
+      <li><strong>Python:</strong> simulated 6,000 patient visits and saved them as a CSV file.</li>
+      <li><strong>Python and MySQL:</strong> loaded the file into a database and confirmed all 6,000 rows arrived.</li>
+      <li><strong>SQL:</strong> counted visits by illness, month and age group, and averaged waiting time by facility.</li>
+      <li><strong>Power BI:</strong> linked one fact table to four dimension tables (a star schema), created measures and built the charts.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Findings report</h2>
+    <h3>Malaria was 26.7% of all visits, the most common illness</h3>
+    <p><strong>Why it matters:</strong> Shows which illness needs the most test kits and medicine<br><strong>How I found it:</strong> Counted visits per diagnosis; divided malaria visits by all visits<br><strong>Chart used:</strong> Bar chart and card: bars rank the illnesses clearly</p>
+    <h3>Malaria rose to about 37% of visits from June to September</h3>
+    <p><strong>Why it matters:</strong> Stock and staff should be ready before June<br><strong>How I found it:</strong> Calculated malaria share for each month<br><strong>Chart used:</strong> Column chart: shows the change from January to December</p>
+    <h3>Average waiting time was 62.9 minutes</h3>
+    <p><strong>Why it matters:</strong> Gives a starting point to measure improvement<br><strong>How I found it:</strong> Averaged wait_minutes; compared facilities<br><strong>Chart used:</strong> Card for the average, column chart for facilities</p>
+    <h3>52.6% of patients waited more than an hour</h3>
+    <p><strong>Why it matters:</strong> An average hides how many people wait too long<br><strong>How I found it:</strong> Divided visits over 60 minutes by all visits<br><strong>Chart used:</strong> Card: one headline figure</p>
+    <h2>Recommendations</h2>
+    <ul>
+      <li>Stock malaria tests and medicine before June.</li>
+      <li>Review patient flow to reduce waits over one hour, then measure again.</li>
+    </ul>
+    <p>The data is simulated and the seasonal pattern was built into it. These results demonstrate the method; the recommendations show how real results could be used.</p>
+    <p><a href="https://github.com/james20031954/health-monitor-dashboard">View the code and files on GitHub</a></p>
+  </section>
+</main>
+</body>
+</html>
